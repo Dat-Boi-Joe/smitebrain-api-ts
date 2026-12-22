@@ -1,0 +1,52 @@
+{
+  "name": "smitebrain-api",
+  "version": "0.1.0",
+  "description": "Unofficial type-safe client for the SmiteBrain API (SMITE 2 catalogue and ranked Conquest stats)",
+  "keywords": [
+    "smite",
+    "smite2",
+    "smitebrain",
+    "api",
+    "client"
+  ],
+  "license": "(MIT OR Apache-2.0)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dat-Boi-Joe/smitebrain-api-ts.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "LICENSE-APACHE",
+    "LICENSE-MIT"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.build.json && tsc --noEmit",
+    "lint": "biome ci .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run smoke",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^20.19.43",
+    "typescript": "^7.1.2",
+    "vitest": "^4.1.12"
+  }
+}
