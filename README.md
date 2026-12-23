@@ -208,6 +208,11 @@ published version cannot be replaced.
    git push origin v0.2.0
    ```
 
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](https://github.com/Dat-Boi-Joe/smitebrain-api-ts/blob/main/CONTRIBUTING.md) for
+the checks, testing approach and design rules.
+
 ## Licence
 
 Licensed under either of [Apache License, Version 2.0](https://github.com/Dat-Boi-Joe/smitebrain-api-ts/blob/main/LICENSE-APACHE) or
