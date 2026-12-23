@@ -9,12 +9,8 @@ dependencies. Responses are checked at runtime, so a value always has the type i
 
 ## Install
 
-The package is not on npm yet. Build it from a checkout and install the result:
-
 ```bash
-npm ci
-npm pack                                          # writes smitebrain-api-0.1.0.tgz
-npm install /path/to/smitebrain-api-0.1.0.tgz     # in your project
+npm install smitebrain-api
 ```
 
 It is an ES module for Node 20 and later, and uses the built-in `fetch`.
@@ -192,9 +188,27 @@ The package follows [Semantic Versioning](https://semver.org). While it is 0.x, 
 version may break code. The API is in beta: fields it adds are ignored and values it adds are
 passed through, but a field it removes is a decode error until this package is updated.
 
-Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+Changes are listed in [CHANGELOG.md](https://github.com/Dat-Boi-Joe/smitebrain-api-ts/blob/main/CHANGELOG.md).
+
+## Releasing
+
+For maintainers. Pushing a tag such as `v0.2.0` runs the release workflow: it checks that the
+tag matches the package version, runs the checks, publishes to npm with
+[trusted publishing](https://docs.npmjs.com/trusted-publishers) and creates a GitHub release
+from the changelog. If npm already has the version, it only creates the GitHub release. A
+published version cannot be replaced.
+
+1. Run `npm version 0.2.0 --no-git-tag-version`, set the same version in `src/version.ts`, and
+   give it a dated section in `CHANGELOG.md`.
+2. Merge that to `main`.
+3. Tag the merge commit and push the tag:
+
+   ```bash
+   git tag -a v0.2.0 -m "v0.2.0"
+   git push origin v0.2.0
+   ```
 
 ## Licence
 
-Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or
-[MIT licence](LICENSE-MIT) at your option.
+Licensed under either of [Apache License, Version 2.0](https://github.com/Dat-Boi-Joe/smitebrain-api-ts/blob/main/LICENSE-APACHE) or
+[MIT licence](https://github.com/Dat-Boi-Joe/smitebrain-api-ts/blob/main/LICENSE-MIT) at your option.
